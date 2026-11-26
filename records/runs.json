@@ -1,0 +1,28 @@
+[
+  {
+    "id": "run-1",
+    "revision": "a3",
+    "profile": "site",
+    "checked": [
+      "single_confirmation"
+    ],
+    "result": "pass"
+  },
+  {
+    "id": "run-2",
+    "revision": "b3",
+    "profile": "partner",
+    "checked": [
+      "ordered_happy"
+    ],
+    "result": "pass"
+  },
+  {
+    "id": "intended",
+    "release": "b3",
+    "profiles": [
+      "site",
+      "partner"
+    ]
+  }
+]

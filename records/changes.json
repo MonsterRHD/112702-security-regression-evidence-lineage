@@ -1,0 +1,37 @@
+[
+  {
+    "id": "patch-a",
+    "branch": "stable-a",
+    "revision": "a3",
+    "claims": [
+      "single_confirmation"
+    ],
+    "dependency": "d1"
+  },
+  {
+    "id": "patch-b",
+    "branch": "stable-b",
+    "revision": "b3",
+    "claims": [
+      "single_confirmation"
+    ],
+    "dependency": "d2",
+    "backport_from": "a3"
+  },
+  {
+    "id": "patch-a4",
+    "branch": "stable-a",
+    "revision": "a4",
+    "claims": [
+      "single_confirmation",
+      "parallel_consistency"
+    ],
+    "dependency": "d1",
+    "changes": [
+      "reconcile"
+    ],
+    "preserves": [
+      "single_confirmation"
+    ]
+  }
+]

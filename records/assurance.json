@@ -1,0 +1,24 @@
+[
+  {
+    "id": "assertions-a",
+    "case": "G3",
+    "claims": [
+      "single_confirmation",
+      "parallel_consistency"
+    ],
+    "applicable_profiles": [
+      "site",
+      "partner"
+    ]
+  },
+  {
+    "id": "close-a",
+    "branch": "stable-a",
+    "claims": [
+      "single_confirmation"
+    ],
+    "accepted": [
+      "run-1"
+    ]
+  }
+]
