@@ -1,0 +1,36 @@
+安全修复证明适用范围核验（仅合成资料）
+========================================
+
+【分支：当前版本上哪些保证被真正检查过】
+
+● stable-a（当前修订 a4，头部变更同时覆盖两项保证：True）
+  旧证明缓存复用（策略/依赖相符）：single_confirmation@site
+  分支 stable-a 当前版本 a4 尚未闭合：遗漏安全保证 parallel_consistency；遗漏环境 partner。
+
+● stable-b（当前修订 b3，头部变更同时覆盖两项保证：False）
+  没有任何保证在本分支当前版本获得有效证据。
+  分支 stable-b 当前版本 b3 尚未闭合：遗漏安全保证 parallel_consistency, single_confirmation；遗漏环境 site。
+
+【旧关闭结论与原始证明保留】
+  原关闭记录 close-a 的证明在当前版本仍成立，原关闭证明已原样保留；其实际覆盖范围可继续闭合。
+  对照保证陈述的适用环境，关闭结论还宽于已有证明，以下部分应补证或单独重开：
+    - [适用范围未覆盖] single_confirmation @ partner（missing_environment）
+
+【发布核对：环境与制品】
+  发布制品 b3（拟交付环境 site, partner）尚不能核对通过：
+    - 遗漏安全保证 parallel_consistency：在环境 partner 有回归但未检查/证明该项
+    - 遗漏安全保证 single_confirmation：在环境 partner 有回归但未检查/证明该项
+    - 保证 parallel_consistency 在环境 site 因整个环境无回归而无法核验
+    - 保证 single_confirmation 在环境 site 因整个环境无回归而无法核验
+    - 遗漏环境（完全没有对应回归）：site
+    - 环境 site 的回归报告（制品 b3）：该环境没有任何对应回归，整体属于遗漏环境，保证 parallel_consistency, single_confirmation 无从核验。
+    - 环境 partner 的回归报告（制品 b3）：回归遗漏安全保证 parallel_consistency, single_confirmation；平台仅见通过图标/检查项 [ordered_happy]。
+
+【被拒绝的跨版本/Backport 证明】
+  - 来自 backport 谱系的旧证明 run-1 不能复用为 single_confirmation @ site 的证据：dependency_mismatch。
+
+【总览】
+  未闭合分支：['stable-a', 'stable-b']
+  不可发布制品：['b3']
+  需重开的关闭记录：[]
+  存在适用范围未覆盖的关闭记录：['close-a']

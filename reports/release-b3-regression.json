@@ -1,0 +1,490 @@
+{
+  "kind": "release",
+  "target": "b3",
+  "release": "b3",
+  "artifact": "b3",
+  "branch": "stable-b",
+  "revision": "b3",
+  "intent_record": {
+    "id": "intended",
+    "release": "b3",
+    "profiles": [
+      "site",
+      "partner"
+    ],
+    "_kind": "release_intent",
+    "_origin": "source:runs",
+    "_order": 2
+  },
+  "profiles": [
+    "site",
+    "partner"
+  ],
+  "required_claims": [
+    "parallel_consistency",
+    "single_confirmation"
+  ],
+  "registered_claims": [
+    "single_confirmation"
+  ],
+  "dependency": "d2",
+  "backport_from": "a3",
+  "cells": {
+    "parallel_consistency": {
+      "site": {
+        "assertion": null,
+        "claim": "parallel_consistency",
+        "operation": "parallel_write",
+        "operation_label_zh": "并行变更/并行写入",
+        "profile": "site",
+        "branch": "stable-b",
+        "revision": "b3",
+        "status": "missing_environment",
+        "assured": false,
+        "rechecked_at_revision": false,
+        "implemented_by_change": false,
+        "direct_run_ids": [],
+        "cached_run_ids": [],
+        "stale_run_ids": [],
+        "unrelated_pass_run_ids": [],
+        "failed_run_ids": [],
+        "history_run_ids": [],
+        "rejected_foreign_run_ids": [],
+        "lineage_run_ids": [
+          "run-1"
+        ],
+        "other_revision_run_ids": [],
+        "evidence_run_ids": [],
+        "checked_behaviors_at_revision": [],
+        "checked_behaviors_lineage": [
+          "single_confirmation"
+        ],
+        "checked_behaviors_any_revision": [
+          "single_confirmation"
+        ],
+        "runs_at_revision": [],
+        "cache_assessments": [],
+        "foreign_evidence_assessments": [],
+        "observed_at": null,
+        "detail_zh": "制品 b3 在环境 site 没有任何回归记录，遗漏环境 site（保证 parallel_consistency 无从核验）。",
+        "closed_in_review": false,
+        "review_hold": false
+      },
+      "partner": {
+        "assertion": null,
+        "claim": "parallel_consistency",
+        "operation": "parallel_write",
+        "operation_label_zh": "并行变更/并行写入",
+        "profile": "partner",
+        "branch": "stable-b",
+        "revision": "b3",
+        "status": "guarantee_not_checked",
+        "assured": false,
+        "rechecked_at_revision": false,
+        "implemented_by_change": false,
+        "direct_run_ids": [],
+        "cached_run_ids": [],
+        "stale_run_ids": [],
+        "unrelated_pass_run_ids": [
+          "run-2"
+        ],
+        "failed_run_ids": [],
+        "history_run_ids": [],
+        "rejected_foreign_run_ids": [],
+        "lineage_run_ids": [],
+        "other_revision_run_ids": [],
+        "evidence_run_ids": [],
+        "checked_behaviors_at_revision": [
+          "ordered_happy"
+        ],
+        "checked_behaviors_lineage": [
+          "ordered_happy"
+        ],
+        "checked_behaviors_any_revision": [
+          "ordered_happy"
+        ],
+        "runs_at_revision": [
+          "run-2"
+        ],
+        "cache_assessments": [],
+        "foreign_evidence_assessments": [],
+        "observed_at": null,
+        "detail_zh": "环境 partner 在制品 b3 有通过图标，但回归只检查了 [ordered_happy]，遗漏安全保证 parallel_consistency；无关行为的通过不能挪作旧缺口已修。",
+        "closed_in_review": false,
+        "review_hold": false
+      }
+    },
+    "single_confirmation": {
+      "site": {
+        "assertion": null,
+        "claim": "single_confirmation",
+        "operation": "duplicate_confirmation",
+        "operation_label_zh": "重复提交/重复确认",
+        "profile": "site",
+        "branch": "stable-b",
+        "revision": "b3",
+        "status": "missing_environment",
+        "assured": false,
+        "rechecked_at_revision": false,
+        "implemented_by_change": true,
+        "direct_run_ids": [],
+        "cached_run_ids": [],
+        "stale_run_ids": [],
+        "unrelated_pass_run_ids": [],
+        "failed_run_ids": [],
+        "history_run_ids": [],
+        "rejected_foreign_run_ids": [
+          "run-1"
+        ],
+        "lineage_run_ids": [
+          "run-1"
+        ],
+        "other_revision_run_ids": [],
+        "evidence_run_ids": [],
+        "checked_behaviors_at_revision": [],
+        "checked_behaviors_lineage": [
+          "single_confirmation"
+        ],
+        "checked_behaviors_any_revision": [
+          "single_confirmation"
+        ],
+        "runs_at_revision": [],
+        "cache_assessments": [],
+        "foreign_evidence_assessments": [
+          {
+            "run_id": "run-1",
+            "claim": "single_confirmation",
+            "evidence_revision": "a3",
+            "target_revision": "b3",
+            "usable": false,
+            "direct": false,
+            "reasons": [
+              "dependency_mismatch"
+            ],
+            "dependency": {
+              "matches": false,
+              "evidence": "d1",
+              "target": "d2"
+            },
+            "policy": {
+              "matches": true,
+              "changed_revisions": [],
+              "preserved": [],
+              "preserved_revisions": []
+            },
+            "lineage": "backport"
+          }
+        ],
+        "observed_at": null,
+        "detail_zh": "制品 b3 在环境 site 没有任何回归记录，遗漏环境 site（保证 single_confirmation 无从核验）。",
+        "closed_in_review": false,
+        "review_hold": false
+      },
+      "partner": {
+        "assertion": null,
+        "claim": "single_confirmation",
+        "operation": "duplicate_confirmation",
+        "operation_label_zh": "重复提交/重复确认",
+        "profile": "partner",
+        "branch": "stable-b",
+        "revision": "b3",
+        "status": "guarantee_not_checked",
+        "assured": false,
+        "rechecked_at_revision": false,
+        "implemented_by_change": true,
+        "direct_run_ids": [],
+        "cached_run_ids": [],
+        "stale_run_ids": [],
+        "unrelated_pass_run_ids": [
+          "run-2"
+        ],
+        "failed_run_ids": [],
+        "history_run_ids": [],
+        "rejected_foreign_run_ids": [],
+        "lineage_run_ids": [],
+        "other_revision_run_ids": [],
+        "evidence_run_ids": [],
+        "checked_behaviors_at_revision": [
+          "ordered_happy"
+        ],
+        "checked_behaviors_lineage": [
+          "ordered_happy"
+        ],
+        "checked_behaviors_any_revision": [
+          "ordered_happy"
+        ],
+        "runs_at_revision": [
+          "run-2"
+        ],
+        "cache_assessments": [],
+        "foreign_evidence_assessments": [],
+        "observed_at": null,
+        "detail_zh": "环境 partner 在制品 b3 有通过图标，但回归只检查了 [ordered_happy]，遗漏安全保证 single_confirmation；无关行为的通过不能挪作旧缺口已修。",
+        "closed_in_review": false,
+        "review_hold": false
+      }
+    }
+  },
+  "environment_reports": [
+    {
+      "target": "b3",
+      "artifact": "b3",
+      "profile": "site",
+      "has_regression": false,
+      "omitted_environment": true,
+      "run_ids": [],
+      "runs": [],
+      "missing_claims": [],
+      "claims_blocked_by_missing_environment": [
+        "parallel_consistency",
+        "single_confirmation"
+      ],
+      "complete": false,
+      "statement_zh": "环境 site 的回归报告（制品 b3）：该环境没有任何对应回归，整体属于遗漏环境，保证 parallel_consistency, single_confirmation 无从核验。"
+    },
+    {
+      "target": "b3",
+      "artifact": "b3",
+      "profile": "partner",
+      "has_regression": true,
+      "omitted_environment": false,
+      "run_ids": [
+        "run-2"
+      ],
+      "runs": [
+        {
+          "id": "run-2",
+          "result": "pass",
+          "passed": true,
+          "checked": [
+            "ordered_happy"
+          ],
+          "observed_at": null,
+          "origin": "source:runs"
+        }
+      ],
+      "missing_claims": [
+        "parallel_consistency",
+        "single_confirmation"
+      ],
+      "claims_blocked_by_missing_environment": [],
+      "complete": false,
+      "statement_zh": "环境 partner 的回归报告（制品 b3）：回归遗漏安全保证 parallel_consistency, single_confirmation；平台仅见通过图标/检查项 [ordered_happy]。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "missing_environment",
+      "code": "missing_environment",
+      "fix_code": "fix_not_registered",
+      "branch": "stable-b",
+      "revision": "b3",
+      "assertion": null,
+      "claim": "parallel_consistency",
+      "profile": "site",
+      "run_ids": [],
+      "checked_behaviors": [],
+      "detail_zh": "制品 b3 在环境 site 没有任何回归记录，遗漏环境 site（保证 parallel_consistency 无从核验）。"
+    },
+    {
+      "kind": "missing_environment",
+      "code": "missing_environment",
+      "fix_code": null,
+      "branch": "stable-b",
+      "revision": "b3",
+      "assertion": null,
+      "claim": "single_confirmation",
+      "profile": "site",
+      "run_ids": [],
+      "checked_behaviors": [],
+      "detail_zh": "制品 b3 在环境 site 没有任何回归记录，遗漏环境 site（保证 single_confirmation 无从核验）。"
+    },
+    {
+      "kind": "missing_guarantee",
+      "code": "missing_guarantee",
+      "fix_code": "fix_not_registered",
+      "branch": "stable-b",
+      "revision": "b3",
+      "assertion": null,
+      "claim": "parallel_consistency",
+      "profile": "partner",
+      "run_ids": [
+        "run-2"
+      ],
+      "checked_behaviors": [
+        "ordered_happy"
+      ],
+      "detail_zh": "环境 partner 在制品 b3 有通过图标，但回归只检查了 [ordered_happy]，遗漏安全保证 parallel_consistency；无关行为的通过不能挪作旧缺口已修。"
+    },
+    {
+      "kind": "missing_guarantee",
+      "code": "missing_guarantee",
+      "fix_code": null,
+      "branch": "stable-b",
+      "revision": "b3",
+      "assertion": null,
+      "claim": "single_confirmation",
+      "profile": "partner",
+      "run_ids": [
+        "run-2"
+      ],
+      "checked_behaviors": [
+        "ordered_happy"
+      ],
+      "detail_zh": "环境 partner 在制品 b3 有通过图标，但回归只检查了 [ordered_happy]，遗漏安全保证 single_confirmation；无关行为的通过不能挪作旧缺口已修。"
+    }
+  ],
+  "missing_claims": [
+    "parallel_consistency",
+    "single_confirmation"
+  ],
+  "missing_profiles": [
+    "site"
+  ],
+  "review_holds": [],
+  "shippable": false,
+  "missing_claim_detail": [
+    {
+      "claim": "parallel_consistency",
+      "profiles": [
+        "partner"
+      ],
+      "operation_label_zh": "并行变更/并行写入"
+    },
+    {
+      "claim": "single_confirmation",
+      "profiles": [
+        "partner"
+      ],
+      "operation_label_zh": "重复提交/重复确认"
+    }
+  ],
+  "unverified_claims": [
+    {
+      "claim": "parallel_consistency",
+      "guarantee_gap_profiles": [
+        "partner"
+      ],
+      "environment_gap_profiles": [
+        "site"
+      ]
+    },
+    {
+      "claim": "single_confirmation",
+      "guarantee_gap_profiles": [
+        "partner"
+      ],
+      "environment_gap_profiles": [
+        "site"
+      ]
+    }
+  ],
+  "missing_environments": [
+    "site"
+  ],
+  "evidence_shippable": false,
+  "statement_zh": "发布制品 b3（拟交付环境 site, partner）尚不能核对通过：\n  - 遗漏安全保证 parallel_consistency：在环境 partner 有回归但未检查/证明该项\n  - 遗漏安全保证 single_confirmation：在环境 partner 有回归但未检查/证明该项\n  - 保证 parallel_consistency 在环境 site 因整个环境无回归而无法核验\n  - 保证 single_confirmation 在环境 site 因整个环境无回归而无法核验\n  - 遗漏环境（完全没有对应回归）：site",
+  "regression_reports": [
+    {
+      "report": "regression:b3",
+      "target": "b3",
+      "artifact": "b3",
+      "profiles": [
+        "site",
+        "partner"
+      ],
+      "complete": false,
+      "missing_claims": [
+        "parallel_consistency",
+        "single_confirmation"
+      ],
+      "missing_claim_detail": [
+        {
+          "claim": "parallel_consistency",
+          "profiles": [
+            "partner"
+          ],
+          "operation_label_zh": "并行变更/并行写入"
+        },
+        {
+          "claim": "single_confirmation",
+          "profiles": [
+            "partner"
+          ],
+          "operation_label_zh": "重复提交/重复确认"
+        }
+      ],
+      "unverified_claims": [
+        {
+          "claim": "parallel_consistency",
+          "guarantee_gap_profiles": [
+            "partner"
+          ],
+          "environment_gap_profiles": [
+            "site"
+          ]
+        },
+        {
+          "claim": "single_confirmation",
+          "guarantee_gap_profiles": [
+            "partner"
+          ],
+          "environment_gap_profiles": [
+            "site"
+          ]
+        }
+      ],
+      "missing_environments": [
+        "site"
+      ],
+      "environment_reports": [
+        {
+          "target": "b3",
+          "artifact": "b3",
+          "profile": "site",
+          "has_regression": false,
+          "omitted_environment": true,
+          "run_ids": [],
+          "runs": [],
+          "missing_claims": [],
+          "claims_blocked_by_missing_environment": [
+            "parallel_consistency",
+            "single_confirmation"
+          ],
+          "complete": false,
+          "statement_zh": "环境 site 的回归报告（制品 b3）：该环境没有任何对应回归，整体属于遗漏环境，保证 parallel_consistency, single_confirmation 无从核验。"
+        },
+        {
+          "target": "b3",
+          "artifact": "b3",
+          "profile": "partner",
+          "has_regression": true,
+          "omitted_environment": false,
+          "run_ids": [
+            "run-2"
+          ],
+          "runs": [
+            {
+              "id": "run-2",
+              "result": "pass",
+              "passed": true,
+              "checked": [
+                "ordered_happy"
+              ],
+              "observed_at": null,
+              "origin": "source:runs"
+            }
+          ],
+          "missing_claims": [
+            "parallel_consistency",
+            "single_confirmation"
+          ],
+          "claims_blocked_by_missing_environment": [],
+          "complete": false,
+          "statement_zh": "环境 partner 的回归报告（制品 b3）：回归遗漏安全保证 parallel_consistency, single_confirmation；平台仅见通过图标/检查项 [ordered_happy]。"
+        }
+      ],
+      "statement_zh": "发布制品 b3（拟交付环境 site, partner）尚不能核对通过：\n  - 遗漏安全保证 parallel_consistency：在环境 partner 有回归但未检查/证明该项\n  - 遗漏安全保证 single_confirmation：在环境 partner 有回归但未检查/证明该项\n  - 保证 parallel_consistency 在环境 site 因整个环境无回归而无法核验\n  - 保证 single_confirmation 在环境 site 因整个环境无回归而无法核验\n  - 遗漏环境（完全没有对应回归）：site"
+    }
+  ]
+}
